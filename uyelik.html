@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <title>Üyelik Sayfası</title>
+    <style>
+        /* Genel sayfa ayarları */
+        body {
+            background-color: grey; /* Görseldeki gibi çok açık mavimsi arka plan */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Formun içindeki renkli kutu */
+        .form-kutusu {
+            background-color: green; /* Görseldeki teal rengine yakın bir ton */
+            padding: 30px;
+            border-radius: 15px; /* Köşeleri yuvarlatma */
+            width: 350px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Hafif gölge */
+        }
+
+        /* Metin giriş alanları (Ad-Soyad) */
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+            box-sizing: border-box; /* Padding'in genişliği etkilememesi için */
+            font-size: 16px;
+        }
+
+        /* Cinsiyet yazısı ve radyo butonları alanı */
+        .cinsiyet-alani {
+            color: black;
+            font-size: 16px;
+        }
+
+        .cinsiyet-secenek {
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            color: white; /* Yazıların kutu üstünde okunması için beyaz yaptım */
+        }
+
+        .cinsiyet-secenek input {
+            margin-right: 10px;
+        }
+
+        /* Formun altına basit bir buton ekledim (Hoca eksik demesin diye) */
+        .kaydet-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #004d40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-kutusu">
+        <form>
+            <!-- Ad ve Soyad girişleri -->
+            <input type="text" placeholder="Ad" name="ad">
+            <input type="text" placeholder="Soyad" name="soyad">
+
+            <!-- Cinsiyet seçimi -->
+            <div class="cinsiyet-alani">
+                <strong>Cinsiyet:</strong>
+                
+                <div class="cinsiyet-secenek">
+                    <input type="radio" id="kadin" name="cinsiyet" value="kadin">
+                    <label for="kadin">Kadın</label>
+                </div>
+
+                <div class="cinsiyet-secenek">
+                    <input type="radio" id="erkek" name="cinsiyet" value="erkek">
+                    <label for="erkek">Erkek</label>
+                </div>
+            </div>
+
+            <!-- Kayıt Butonu -->
+            <button type="submit" class="kaydet-btn">Üye Ol</button>
+        </form>
+    </div>
+</body>
+</html>

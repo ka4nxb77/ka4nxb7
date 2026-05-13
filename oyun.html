@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <title>Basit Pong Oyunu</title>
+    <style>
+        body { background-color: #d3d3d3; text-align: center; font-family: sans-serif; }
+        canvas { background: black; border: 5px solid #555; display: block; margin: 20px auto; }
+        #sonuc { display: none; margin-top: 20px; }
+        #sonuc img { width: 300px; border-radius: 10px; }
+        #sonuc h2 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <h1>Topu Yakala!</h1>
+    <p>Raketi hareket ettirmek için fareyi (mouse) kullan.</p>
+
+    <!-- Oyunun çizileceği alan -->
+    <canvas id="oyunAlani" width="600" height="400"></canvas>
+
+    <!-- Kazanınca görünecek kısım -->
+    <div id="sonuc">
+        <h2>Tebrikler, Leon Kennedy ile ödüllendirildiniz!</h2>
+        <img src="leonn.jpg" alt="Leon Kennedy">
+        <br>
+        <a href="index.html">Ana Sayfaya Dön</a>
+    </div>
+
+    <script>
+        var canvas = document.getElementById("oyunAlani");
+        var ctx = canvas.getContext("2d");
+        var sonucDiv = document.getElementById("sonuc");
+
+        // Top ve Raket Özellikleri
+        var topX = 300, topY = 200, hizX = 4, hizY = 4;
+        var raketY = 150, raketBoy = 80, skor = 0;
+        var oyunBitti = false;
+
+        // Mouse hareketini takip et
+        canvas.addEventListener("mousemove", function(e) {
+            var rect = canvas.getBoundingClientRect();
+            raketY = e.clientY - rect.top - raketBoy / 2;
+        });
+
+        function guncelle() {
+            if (oyunBitti) return;
+
+            // Topu hareket ettir
+            topX += hizX; topY += hizY;
+
+            // Alt ve üst duvara çarpma
+            if (topY < 0 || topY > canvas.height) hizY = -hizY;
+
+            // Sağ duvara çarpma (Sektirme)
+            if (topX > canvas.width) hizX = -hizX;
+
+            // Rakete çarpma kontrolü (Sol taraf)
+            if (topX < 25) {
+                if (topY > raketY && topY < raketY + raketBoy) {
+                    hizX = -hizX;
+                    skor++;
+                    if (skor >= 1) { // 5 puanda oyun biter
+                        oyunBitti = true;
+                        canvas.style.display = "none";
+                        sonucDiv.style.display = "block";
+                    }
+                } else {
+                    // Topu kaçırırsan resetle
+                    topX = 300; topY = 200;
+                }
+            }
+
+            // Çizim işlemleri
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Raketi çiz (Beyaz çubuk)
+            ctx.fillStyle = "white";
+            ctx.fillRect(10, raketY, 15, raketBoy);
+
+            // Topu çiz (Kırmızı yuvarlak)
+            ctx.beginPath();
+            ctx.arc(topX, topY, 8, 0, Math.PI*2);
+            ctx.fillStyle = "red";
+            ctx.fill();
+
+            // Skoru yaz
+            ctx.fillStyle = "white";
+            ctx.fillText("Skor: " + skor, 540, 20);
+
+            requestAnimationFrame(guncelle);
+        }
+
+        guncelle();
+    </script>
+</body>
+</html>
